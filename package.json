@@ -1,0 +1,16 @@
+{
+  "name": "calangada-no-galpao-fighter",
+  "version": "1.0.0",
+  "description": "Jogo de luta 2D estilo Mortal Kombat - Backend, Engine de Combate, Habilidades e Assets VFX",
+  "type": "module",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "build:itch": "node scripts/build-itch.mjs",
+    "test:engine": "node backend/test-engine.js && node backend/test-regressions.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "ws": "^8.18.0"
+  }
+}

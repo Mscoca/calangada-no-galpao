@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calangada no Galpão — 2D Fighting Game</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="game-shell">
+    <!-- 60 FPS Combat Canvas -->
+    <canvas id="arena" width="1280" height="720"></canvas>
+
+    <!-- In-Match Floating Toolbar -->
+    <div id="hud-toolbar" class="hud-toolbar hidden">
+      <span id="mode-pill" class="mode-pill">1P VS CPU</span>
+      <span id="gamepad-status-hud" class="gamepad-pill hidden">🎮 P1</span>
+      <button id="btn-hud-moves" class="icon-btn" title="Lista de Golpes">Golpes</button>
+      <button id="btn-hud-music" class="icon-btn" title="Ligar/Desligar Música">Música: ON</button>
+      <button id="btn-hud-mute" class="icon-btn" title="Ligar/Desligar Som">Som: ON</button>
+      <button id="btn-hud-pause" class="icon-btn" title="Pausar (ESC)">Pausar [ESC]</button>
+    </div>
+
+    <!-- ==================== 1. TITLE SCREEN ==================== -->
+    <div id="screen-title" class="screen-overlay">
+      <div class="title-badge">Edição Definitiva • 9 Lutadores • 10 Arenas • 36 Golpes</div>
+      <img src="/assets/ui/logo_galpao.png" alt="TLS Calangada no Galpão" class="title-logo-img" />
+      <div class="game-subtitle">Mortal Kombat 2D Arcade Fighter</div>
+
+      <div class="menu-stack">
+        <button id="btn-start-quick" class="arcade-btn primary">
+          <span>1P vs CPU — Luta Rápida</span>
+          <span class="btn-tag">ARCADE</span>
+        </button>
+        <button id="btn-start-tower" class="arcade-btn">
+          <span>Torre do Galpão (5 Lutas)</span>
+          <span class="btn-tag">CAMPEONATO</span>
+        </button>
+        <button id="btn-start-local" class="arcade-btn">
+          <span>2P Local — Mesmo Teclado</span>
+          <span class="btn-tag">VERSUS</span>
+        </button>
+        <button id="btn-start-online" class="arcade-btn">
+          <span>2P Online / LAN (Sala)</span>
+          <span class="btn-tag">WEBSOCKET</span>
+        </button>
+        <button id="btn-open-moves" class="arcade-btn">
+          <span>Controles & Lista de Golpes</span>
+          <span class="btn-tag">GUIA</span>
+        </button>
+      </div>
+
+      <div class="title-footer">
+        <button id="btn-title-music" class="icon-btn">Música: ON</button>
+        <button id="btn-title-mute" class="icon-btn">Som: ON</button>
+        <span id="gamepad-status-title" class="gamepad-pill">🎮 Joystick: Conecte um controle</span>
+      </div>
+    </div>
+
+    <!-- ==================== 2. CHARACTER SELECT ==================== -->
+    <div id="screen-select" class="screen-overlay select-screen hidden">
+      <div class="select-header">
+        <button id="btn-select-back" class="icon-btn">← Menu Principal</button>
+        <div id="select-title" class="select-title">ESCOLHA SEU LUTADOR</div>
+        <div style="display:flex; gap:6px; align-items:center;">
+          <button id="btn-gp-slot-toggle" class="icon-btn hidden" title="Alternar qual jogador usa o controle único">🎮 Controle: P1</button>
+          <button id="btn-select-random" class="icon-btn">Aleatório</button>
+        </div>
+      </div>
+
+      <div class="select-body">
+        <!-- P1 Preview Card -->
+        <div id="card-p1" class="fighter-card p1"></div>
+
+        <!-- 3x3 Roster Grid -->
+        <div class="roster-center">
+          <div id="roster-grid" class="roster-grid"></div>
+          <div class="arena-picker">
+            <button id="btn-arena-prev" class="icon-btn" title="Arena Anterior">◀</button>
+            <img id="arena-preview-thumb" class="arena-thumb" src="/assets/arena/galpao_bg.jpg" alt="Arena" />
+            <div class="arena-meta">
+              <div class="arena-label">ARENA</div>
+              <div id="arena-preview-name" class="arena-name">O Galpão</div>
+            </div>
+            <button id="btn-arena-next" class="icon-btn" title="Próxima Arena">▶</button>
+          </div>
+          <div class="select-actions">
+            <button id="btn-fight-now" class="arcade-btn primary" style="min-width: 240px; justify-content: center;">
+              LUTAR AGORA!
+            </button>
+          </div>
+          <div class="hint-bar">
+            Teclado (<kbd>WASD</kbd>/<kbd>Setas</kbd> + <kbd>Enter</kbd>, <kbd>Q</kbd>/<kbd>E</kbd> arena) &nbsp;|&nbsp; Mouse (Esq=<strong>P1</strong>, Dir=<strong>Oponente</strong>) &nbsp;|&nbsp; Oponente: <kbd>T</kbd> trocar, <kbd>R</kbd> aleatório &nbsp;|&nbsp; <strong>🎮 A/Start</strong> lutar, <strong>LB/RB</strong> arena
+          </div>
+        </div>
+
+        <!-- P2 Preview Card -->
+        <div id="card-p2" class="fighter-card p2"></div>
+      </div>
+    </div>
+
+    <!-- ==================== 3. VS SPLASH SCREEN ==================== -->
+    <div id="screen-vs" class="screen-overlay vs-screen hidden">
+      <div class="vs-side">
+        <div id="vs-portrait-p1" class="vs-portrait"></div>
+        <div id="vs-name-p1" class="vs-name">PEDRO</div>
+        <div id="vs-title-p1" class="vs-title"></div>
+      </div>
+      <div class="vs-badge">VS</div>
+      <div class="vs-side">
+        <div id="vs-portrait-p2" class="vs-portrait"></div>
+        <div id="vs-name-p2" class="vs-name">RENATO</div>
+        <div id="vs-title-p2" class="vs-title"></div>
+      </div>
+    </div>
+
+    <!-- ==================== 4. PAUSE MODAL ==================== -->
+    <div id="screen-pause" class="screen-overlay hidden">
+      <div class="modal-box">
+        <h2>JOGO PAUSADO</h2>
+        <div class="menu-stack" style="width: 100%;">
+          <button id="btn-pause-resume" class="arcade-btn primary" style="justify-content: center;">Continuar Luta</button>
+          <button id="btn-pause-restart" class="arcade-btn" style="justify-content: center;">Reiniciar Luta</button>
+          <button id="btn-pause-moves" class="arcade-btn" style="justify-content: center;">Lista de Golpes</button>
+          <button id="btn-pause-select" class="arcade-btn" style="justify-content: center;">Trocar Lutadores</button>
+          <button id="btn-pause-menu" class="arcade-btn" style="justify-content: center;">Menu Principal</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 5. MATCH OVER / VICTORY MODAL ==================== -->
+    <div id="screen-victory" class="screen-overlay hidden">
+      <div class="modal-box">
+        <h2 id="victory-headline">PEDRO VENCEU!</h2>
+        <div id="victory-sub" class="modal-sub">Campeão da rodada no Galpão!</div>
+        <div class="btn-row">
+          <button id="btn-victory-next" class="arcade-btn primary hidden">Próximo Oponente →</button>
+          <button id="btn-victory-rematch" class="arcade-btn primary">Revanche</button>
+          <button id="btn-victory-select" class="arcade-btn">Trocar Lutadores</button>
+          <button id="btn-victory-menu" class="arcade-btn">Menu Principal</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 6. ONLINE ROOM MODAL ==================== -->
+    <div id="screen-online" class="screen-overlay hidden">
+      <div class="modal-box">
+        <h2>2P ONLINE / LAN</h2>
+        <div class="modal-sub">Digite o mesmo código de sala nos dois navegadores para jogar juntos via WebSocket.</div>
+        <label class="online-fighter">Seu lutador
+          <select id="select-online-fighter"></select>
+        </label>
+        <div class="online-input-row">
+          <input id="input-room-id" type="text" value="galpao-1" placeholder="Código da sala..." />
+          <button id="btn-online-join" class="arcade-btn primary" style="padding: 10px 18px;">Entrar</button>
+        </div>
+        <div id="online-status" class="online-status"></div>
+        <div class="btn-row">
+          <button id="btn-online-cancel" class="arcade-btn">Voltar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 7. CONTROLS & MOVE LIST MODAL ==================== -->
+    <div id="screen-moves" class="screen-overlay hidden">
+      <div class="modal-box wide">
+        <h2>CONTROLES & LISTA DE GOLPES</h2>
+        <div class="controls-grid">
+          <div class="controls-col">
+            <h3>Jogador 1 (P1)</h3>
+            <div><kbd>A</kbd> / <kbd>D</kbd> — Andar</div>
+            <div><kbd>W</kbd> — Pular &nbsp;|&nbsp; <kbd>S</kbd> — Agachar</div>
+            <div><kbd>F</kbd> — Soco (<kbd>S</kbd>+<kbd>F</kbd> Uppercut!)</div>
+            <div><kbd>G</kbd> — Chute (<kbd>S</kbd>+<kbd>G</kbd> Rasteira!)</div>
+            <div><kbd>H</kbd> — Defesa (Bloqueio)</div>
+            <div><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> — Habilidades Especiais</div>
+            <div><kbd>4</kbd> — <strong>FATALITY</strong> (no FINISH HIM ou 100% Barra)</div>
+          </div>
+          <div class="controls-col">
+            <h3>Jogador 2 (P2)</h3>
+            <div><kbd>←</kbd> / <kbd>→</kbd> — Andar</div>
+            <div><kbd>↑</kbd> — Pular &nbsp;|&nbsp; <kbd>↓</kbd> — Agachar</div>
+            <div><kbd>J</kbd> — Soco (<kbd>↓</kbd>+<kbd>J</kbd> Uppercut!)</div>
+            <div><kbd>K</kbd> — Chute (<kbd>↓</kbd>+<kbd>K</kbd> Rasteira!)</div>
+            <div><kbd>L</kbd> — Defesa (Bloqueio)</div>
+            <div><kbd>U</kbd> <kbd>I</kbd> <kbd>O</kbd> — Habilidades Especiais</div>
+            <div><kbd>P</kbd> — <strong>FATALITY</strong> (no FINISH HIM ou 100% Barra)</div>
+          </div>
+        </div>
+        <div class="controls-col" style="margin-top: -2px;">
+          <h3>🎮 Controle / Joystick PC (Xbox / PlayStation / USB — 1P & 2P)</h3>
+          <div><kbd>Analógico Esq</kbd> ou <kbd>D-Pad</kbd> — Mover / Pular / Agachar &nbsp;|&nbsp; <kbd>X / □</kbd> — Soco (<kbd>↓</kbd>+<kbd>X</kbd> Uppercut) &nbsp;|&nbsp; <kbd>A / ✕</kbd> — Chute (<kbd>↓</kbd>+<kbd>A</kbd> Rasteira)</div>
+          <div><kbd>B / ○</kbd> ou <kbd>LB / L1</kbd> — Defesa &nbsp;|&nbsp; <kbd>Y / △</kbd> — Esp. 1 &nbsp;|&nbsp; <kbd>RB / R1</kbd> — Esp. 2 &nbsp;|&nbsp; <kbd>LT / L2</kbd> — Esp. 3 &nbsp;|&nbsp; <kbd>RT / R2</kbd> — <strong>FATALITY</strong> &nbsp;|&nbsp; <kbd>Start</kbd> — Pausar</div>
+        </div>
+        <div id="moves-current-fighters" class="controls-grid"></div>
+        <div class="btn-row">
+          <button id="btn-moves-close" class="arcade-btn primary" style="max-width: 240px;">Fechar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/js/game.js"></script>
+</body>
+</html>

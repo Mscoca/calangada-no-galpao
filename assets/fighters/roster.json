@@ -1,0 +1,121 @@
+{
+  "fighters": [
+    {
+      "id": "pedro",
+      "name": "PEDRO",
+      "title": "Defesa, Controle & Invocação",
+      "color": "#6b4028",
+      "accentColor": "#5fa8ff",
+      "width": 96,
+      "height": 205,
+      "speed": 355,
+      "jumpForce": -920,
+      "abilities": ["pedro_cabeludos", "pedro_reclamacao", "pedro_livro", "pedro_fatality"],
+      "sprites": { "mode": "auto" }
+    },
+    {
+      "id": "renato",
+      "name": "RENATO",
+      "title": "Pressão à Distância & Fuga",
+      "color": "#3086c7",
+      "accentColor": "#39b54a",
+      "width": 96,
+      "height": 205,
+      "speed": 375,
+      "jumpForce": -935,
+      "abilities": ["renato_pantufa_tubarao", "renato_dinheiro", "renato_fuga_romantica", "renato_fatality"],
+      "sprites": { "mode": "auto" }
+    },
+    {
+      "id": "drago",
+      "name": "DRAGO",
+      "title": "Zoner & Controle de Ritmo",
+      "color": "#b64cff",
+      "accentColor": "#f0b429",
+      "width": 96,
+      "height": 205,
+      "speed": 360,
+      "jumpForce": -925,
+      "abilities": ["drago_miojo", "drago_vento_orelhas", "drago_fala_sem_parar", "drago_fatality"],
+      "sprites": { "mode": "auto" }
+    },
+    {
+      "id": "airto",
+      "name": "AIRTO",
+      "title": "Grappler de Pressão",
+      "color": "#ff8a25",
+      "accentColor": "#6f4cff",
+      "width": 102,
+      "height": 208,
+      "speed": 345,
+      "jumpForce": -900,
+      "abilities": ["airto_banquete", "airto_dupla_veado", "airto_orbita", "airto_fatality"],
+      "sprites": { "mode": "auto" }
+    },
+    {
+      "id": "leozin",
+      "name": "LEOZIN",
+      "title": "Rushdown Veloz",
+      "color": "#61d9ff",
+      "accentColor": "#c04f8b",
+      "width": 92,
+      "height": 200,
+      "speed": 400,
+      "jumpForce": -950,
+      "abilities": ["leozin_po_turbo", "leozin_bola_resina", "leozin_brutamontes", "leozin_fatality"],
+      "sprites": { "mode": "auto" }
+    },
+    {
+      "id": "vitao",
+      "name": "VITÃO",
+      "title": "Zoner Aquático & Mobilidade",
+      "color": "#168dd8",
+      "accentColor": "#b87333",
+      "width": 96,
+      "height": 205,
+      "speed": 365,
+      "jumpForce": -930,
+      "abilities": ["vitao_macaneta", "vitao_jato_agua", "vitao_inundacao", "vitao_fatality"],
+      "sprites": { "mode": "auto" }
+    },
+    {
+      "id": "scoca",
+      "name": "SCOCA",
+      "title": "Grappler, Repelão & Debuffs",
+      "color": "#74a83b",
+      "accentColor": "#e07ac4",
+      "width": 100,
+      "height": 206,
+      "speed": 350,
+      "jumpForce": -910,
+      "abilities": ["scoca_lanca_indecente", "scoca_peido", "scoca_papo_lento", "scoca_fatality"],
+      "sprites": { "mode": "auto" }
+    },
+    {
+      "id": "ju",
+      "name": "JU",
+      "title": "Zoner de Precisão & Suporte",
+      "color": "#ff3ad8",
+      "accentColor": "#f6d743",
+      "width": 92,
+      "height": 200,
+      "speed": 380,
+      "jumpForce": -940,
+      "abilities": ["ju_banana", "ju_laser_traseiro", "ju_equilibrio", "ju_fatality"],
+      "sprites": { "mode": "auto" }
+    },
+    {
+      "id": "sauro",
+      "name": "SAURO",
+      "title": "Contra-Ataque & Enfraquecimento",
+      "color": "#e9ad22",
+      "accentColor": "#53cfff",
+      "width": 98,
+      "height": 206,
+      "speed": 365,
+      "jumpForce": -925,
+      "abilities": ["sauro_boi_dourado", "sauro_reflexo", "sauro_tres_burros", "sauro_fatality"],
+      "sprites": { "mode": "auto" }
+    }
+  ]
+}

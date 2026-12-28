@@ -1,0 +1,64 @@
+{
+  "arenas": [
+    {
+      "id": "galpao",
+      "name": "O Galpão",
+      "subtitle": "Arena Clássica da Calangada",
+      "url": "/assets/arena/galpao_bg.jpg"
+    },
+    {
+      "id": "churrascaria_rio",
+      "name": "Churrascaria do Rio",
+      "subtitle": "Brasa, Picanha & Cristo Redentor",
+      "url": "/assets/arena/churrascaria_rio.webp"
+    },
+    {
+      "id": "mercado_miojo",
+      "name": "Mercado do Miojo",
+      "subtitle": "Corredor do Macarrão Instantâneo",
+      "url": "/assets/arena/mercado_miojo.webp"
+    },
+    {
+      "id": "ruinas_submersas",
+      "name": "Ruínas Submersas",
+      "subtitle": "Abismo Aquático do Vitão",
+      "url": "/assets/arena/ruinas_submersas.webp"
+    },
+    {
+      "id": "salame_cosmico",
+      "name": "Salame Cósmico",
+      "subtitle": "Órbita do Salame Gigante",
+      "url": "/assets/arena/salame_cosmico.webp"
+    },
+    {
+      "id": "tabacaria_sombria",
+      "name": "Tabacaria da Fumaça",
+      "subtitle": "Névoa & Narguilé Noturno",
+      "url": "/assets/arena/tabacaria_sombria.webp"
+    },
+    {
+      "id": "igreja_gotica",
+      "name": "Catedral do Galpão",
+      "subtitle": "Altar Gótico Brasileiro",
+      "url": "/assets/arena/igreja_gotica.webp"
+    },
+    {
+      "id": "sorveteria_noturna",
+      "name": "Sorveteria Noturna",
+      "subtitle": "Banquete Gelado da Madrugada",
+      "url": "/assets/arena/sorveteria_noturna.webp"
+    },
+    {
+      "id": "praca_estrela",
+      "name": "Praça da Estrela",
+      "subtitle": "Banco Branco sob as Luzes",
+      "url": "/assets/arena/praca_estrela.webp"
+    },
+    {
+      "id": "portal_cidade",
+      "name": "Portal da Cidade",
+      "subtitle": "Tempestade na Entrada",
+      "url": "/assets/arena/portal_cidade.webp"
+    }
+  ]
+}
